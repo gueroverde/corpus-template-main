@@ -1,0 +1,70 @@
+{
+  "$schema": "https://github.com/nwshq/lux/schemas/conventions.schema.json",
+  "version": 1,
+  "rules": [
+    {
+      "id": "valid-exploration-filename",
+      "type": "naming",
+      "severity": "error",
+      "applies_to": "exploration",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-.+\\.md$",
+      "description": "Exploration filenames must match YYYY-MM-DD-slug.md"
+    },
+    {
+      "id": "valid-payload-dirname",
+      "type": "naming",
+      "severity": "error",
+      "applies_to": "payload",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-.+$",
+      "description": "Payload directory names must match YYYY-MM-DD-slug"
+    },
+    {
+      "id": "valid-communication-filename",
+      "type": "naming",
+      "severity": "warning",
+      "applies_to": "communication",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-.+\\.md$",
+      "description": "Communication filenames should match YYYY-MM-DD-subject.md"
+    },
+    {
+      "id": "payload-has-tasks",
+      "type": "structure",
+      "severity": "error",
+      "applies_to": "payload",
+      "requires": "TASKS.md",
+      "description": "Payloads must contain a TASKS.md file"
+    },
+    {
+      "id": "exploration-location",
+      "type": "location",
+      "severity": "error",
+      "applies_to": "exploration",
+      "valid_paths": [
+        "^explorations/[^/]+\\.md$",
+        "^knowledge/.*/projects/[^/]+/explorations/[^/]+\\.md$"
+      ],
+      "description": "Explorations must be cross-cutting (explorations/) or project-scoped (knowledge/.../projects/*/explorations/)"
+    },
+    {
+      "id": "payload-location",
+      "type": "location",
+      "severity": "error",
+      "applies_to": "payload",
+      "valid_paths": [
+        "^knowledge/.*/projects/[^/]+/payloads/[^/]+/?$"
+      ],
+      "description": "Payloads must be project-scoped (knowledge/.../projects/*/payloads/)"
+    },
+    {
+      "id": "communication-location",
+      "type": "location",
+      "severity": "warning",
+      "applies_to": "communication",
+      "valid_paths": [
+        "^knowledge/[^/]+/communications/[^/]+\\.md$",
+        "^knowledge/.*/clients/[^/]+/communications/[^/]+\\.md$"
+      ],
+      "description": "Communications should be in a communications/ directory"
+    }
+  ]
+}
